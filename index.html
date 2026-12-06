@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Master Formation Continue</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: une colonne centrée, bandeau marine comme le fichier Excel du master */
+:root{--navy:#1f3864;--navy-ink:#fff;--bg:#f4f6fa;--card:#fff;--ink:#1b2333;--muted:#5b6578;--rule:#d5dbe6;--accent:#b7791f;--accent-bg:#fff3cd;--ok:#1d7a4d;--ok-bg:#e3f4ea;--bad:#b3261e;--bad-bg:#fde8e6;--focus:#2b6cdf;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#16264a;--bg:#0f141f;--card:#182030;--ink:#e8ecf4;--muted:#9aa5ba;--rule:#2b364c;--accent:#e0b04f;--accent-bg:#3a2f12;--ok:#5fd09a;--ok-bg:#12301f;--bad:#ff8d85;--bad-bg:#3a1714;--focus:#7ab0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#16264a;--bg:#0f141f;--card:#182030;--ink:#e8ecf4;--muted:#9aa5ba;--rule:#2b364c;--accent:#e0b04f;--accent-bg:#3a2f12;--ok:#5fd09a;--ok-bg:#12301f;--bad:#ff8d85;--bad-bg:#3a1714;--focus:#7ab0ff;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans)}
+h1,h2,h3{text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:var(--navy-ink);padding:28px 16px 24px}
+.top-in{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.top small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.top h1{font-size:clamp(22px,4.2vw,32px);line-height:1.2;font-weight:700}
+.top p{margin:0;opacity:.9;max-width:62ch}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule)}
+.tab{font:600 15px var(--sans);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--navy)}
+:root[data-theme="dark"] .tab[aria-selected="true"]{border-bottom-color:var(--focus)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.banner{border-radius:8px;padding:12px 14px;font-size:15px;border:1px solid var(--rule);background:var(--card)}
+.banner.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+.banner.warn{background:var(--accent-bg);border-color:var(--accent)}
+.banner.bad{background:var(--bad-bg);border-color:var(--bad)}
+.banner[hidden]{display:none}
+</style>
+<header class="top"><div class="top-in">
+  <small>Promotion 2026-2027</small>
+  <h1>Master en Formation Continue</h1>
+  <p>Fiche d'inscription et suivi des paiements. Remplissez vos informations, puis vérifiez-les à tout moment sur cette page.</p>
+</div></header>
+
+<main class="wrap">
+  <div id="banner" class="banner" role="status">Chargement de votre dossier…</div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.card h2{font-size:18px;font-weight:600}
+.card h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-right:8px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label,.field .lbl{font-weight:500;font-size:14px}
+.field .req{color:var(--bad)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
+input.mono{font-family:var(--mono);text-transform:uppercase}
+input.invalid,select.invalid{border-color:var(--bad);background:var(--bad-bg)}
+.err{color:var(--bad);font-size:13px;min-height:0}
+.err:empty{display:none}
+.choices{display:flex;flex-direction:column;gap:8px;border:0;padding:0;margin:0}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:12px;cursor:pointer;background:var(--bg)}
+.choice:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--card)}
+.choice input{margin-top:4px;width:18px;height:18px;flex:none}
+.choice b{display:block;font-weight:600}
+.choice span{color:var(--muted);font-size:14px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0}
+@media (max-width:560px){.sub{grid-template-columns:1fr}}
+.sub[hidden]{display:none}
+.vrow{display:grid;grid-template-columns:170px 170px 1fr;gap:10px;align-items:end;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.vrow .full{grid-column:1/-1}
+@media (max-width:640px){.vrow{grid-template-columns:1fr 1fr}.vrow .field:nth-of-type(3){grid-column:1/-1}}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.prog{display:flex;flex-direction:column;gap:8px}
+.bar{height:10px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.bar i.full{background:var(--ok)}
+.bar i.over{background:var(--bad)}
+.vhead{grid-column:1/-1;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.totals{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.totals b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px var(--sans);min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.fallback{width:100%;min-height:150px;font:13px/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px}
+.fallback[hidden]{display:none}
+</style>
+
+  <section id="panel-fiche" role="tabpanel" aria-labelledby="tab-fiche">
+    <!-- Récapitulatif (après enregistrement) -->
+    <div id="recap" class="card" hidden>
+      <h2>Vos informations enregistrées</h2>
+      <dl id="recap-list" class="recap"></dl>
+      <div class="btns"><button type="button" class="btn" id="btn-edit">Modifier ma fiche</button><button type="button" class="btn ghost" id="btn-copy-recap">Copier ma fiche</button></div>
+      <textarea id="fb-recap" class="fallback" readonly hidden aria-label="Fiche à copier"></textarea>
+    </div>
+
+    <form id="form" class="card" novalidate>
+      <div class="field"><label for="code">Code d'accès <span class="req">*</span></label><input id="code" type="text" autocomplete="off" placeholder="Code donné par l'administration"><div class="err" id="e-code"></div></div>
+      <h2><span class="n">1</span>Vos informations</h2>
+      <div class="grid">
+        <div class="field"><label for="nom">Nom <span class="req">*</span></label><input id="nom" type="text" autocomplete="family-name" placeholder="CHAGRI"><div class="err" id="e-nom"></div></div>
+        <div class="field"><label for="prenom">Prénom <span class="req">*</span></label><input id="prenom" type="text" autocomplete="given-name" placeholder="Amine"><div class="err" id="e-prenom"></div></div>
+        <div class="field"><label for="cin">CIN ou CNE <span class="req">*</span></label><input id="cin" class="mono" type="text" autocomplete="off" placeholder="BA30461"><div class="err" id="e-cin"></div></div>
+        <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 60 95 54 01"><div class="err" id="e-tel"></div></div>
+        <div class="field" style="grid-column:1/-1"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com"><div class="err" id="e-email"></div></div>
+      </div>
+
+      <div class="btns" style="align-items:center"><button type="button" class="btn ghost sm" id="btn-find">Déjà inscrit ? Retrouver ma fiche</button><span class="hint">Saisissez d'abord le code d'accès, votre CIN ou CNE et votre téléphone.</span></div>
+
+      <h2><span class="n">2</span>Qui effectue les virements ?</h2>
+      <p class="hint">Frais de formation : 50 000 MAD. Indiquez la personne dont le nom apparaît sur le virement bancaire.</p>
+      <fieldset class="choices" id="payeur-choices" aria-describedby="e-payeur" style="border:0;padding:0;margin:0">
+        <legend class="hint" style="padding:0;margin-bottom:6px">Le payeur est</legend>
+        <label class="choice"><input type="radio" name="ptype" value="etudiant"><div><b>Moi-même</b><span>Le virement part de mon compte.</span></div></label>
+        <label class="choice"><input type="radio" name="ptype" value="famille"><div><b>Un membre de ma famille</b><span>Père, mère, frère, sœur, époux ou épouse, autre proche.</span></div></label>
+        <label class="choice"><input type="radio" name="ptype" value="autre"><div><b>Une autre personne ou un organisme</b><span>Employeur, ami, société.</span></div></label>
+      </fieldset>
+      <div class="err" id="e-payeur"></div>
+      <div class="sub" id="sub-famille" hidden>
+        <div class="field"><label for="lien">Lien avec vous <span class="req">*</span></label>
+          <select id="lien"><option value="">Choisir…</option><option value="pere">Père</option><option value="mere">Mère</option><option value="frere">Frère</option><option value="soeur">Sœur</option><option value="conjoint">Époux / Épouse</option><option value="famille">Autre membre de la famille</option></select>
+          <div class="err" id="e-lien"></div></div>
+        <div class="field"><label for="pnom-f">Nom complet du payeur <span class="req">*</span></label><input id="pnom-f" type="text" autocomplete="off" placeholder="Nom et prénom de la personne"><div class="err" id="e-pnom-f"></div></div>
+      </div>
+      <div class="sub" id="sub-autre" hidden>
+        <div class="field"><label for="pprec">Lien avec vous <span class="req">*</span></label><input id="pprec" type="text" autocomplete="off" placeholder="Employeur, ami, société…"><div class="err" id="e-pprec"></div></div>
+        <div class="field"><label for="pnom-a">Nom du payeur <span class="req">*</span></label><input id="pnom-a" type="text" autocomplete="off" placeholder="Nom de la personne ou de la société"><div class="err" id="e-pnom-a"></div></div>
+      </div>
+
+      <h2><span class="n">3</span>Paiement des frais : 50 000 MAD</h2>
+      <p class="hint">Remplissez le tableau comme le journal des versements : une ligne par virement, c'est-à-dire une tranche. L'administration confirme les montants dans son suivi officiel.</p>
+      <fieldset class="choices" style="border:0;padding:0;margin:0">
+        <legend class="hint" style="padding:0;margin-bottom:6px">Comment payez-vous ?</legend>
+        <label class="choice"><input type="radio" name="mode" value="unique"><div><b>En une seule tranche</b><span>Un seul virement de 50 000 MAD.</span></div></label>
+        <label class="choice"><input type="radio" name="mode" value="tranches" checked><div><b>En plusieurs tranches</b><span>Un virement par tranche, de montant libre. Ajoutez celles déjà versées.</span></div></label>
+      </fieldset>
+      <div class="vlist" id="vlist"></div>
+      <div><button type="button" class="btn ghost sm" id="btn-add-v">+ Ajouter une tranche</button></div>
+      <div class="prog" id="prog" hidden>
+        <div class="bar"><i id="bar-fill"></i></div>
+        <div class="totals" id="totals"></div>
+      </div>
+
+      <div class="banner bad" id="form-err" role="alert" hidden></div>
+      <div class="btns">
+        <button type="submit" class="btn" id="btn-save">Enregistrer ma fiche</button>
+        <button type="button" class="btn ghost" id="btn-copy-form">Copier ma fiche</button>
+      </div>
+      <textarea id="fb-form" class="fallback" readonly hidden aria-label="Fiche à copier"></textarea>
+    </form>
+  </section>
+
+<style>
+.recap{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}
+.recap dt{color:var(--muted);font-size:14px}
+.recap dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.recap .mono{font-family:var(--mono)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;background:var(--ok-bg);color:var(--ok)}
+</style>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var PROMO = "2026-2027", FRAIS = 50000;
+  var LIENS = {pere:"Père", mere:"Mère", frere:"Frère", soeur:"Sœur", conjoint:"Époux / Épouse", famille:"Autre membre de la famille"};
+  var saved = null;
+
+  /* ---------- utilitaires ---------- */
+  function fmtMAD(n){ return (Number(n)||0).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2}).replace(/ | /g," "); }
+  function fmtDate(iso){ if(!iso) return ""; var p = String(iso).split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : iso; }
+  function today(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function cap(s){ return s.trim().toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,function(m,a,b){ return a+b.toUpperCase(); }); }
+  function cleanTel(s){ var d = String(s).replace(/[^\d+]/g,""); if(d.indexOf("+212")===0) d = "0"+d.slice(4); else if(d.indexOf("00212")===0) d = "0"+d.slice(5); else if(d.indexOf("212")===0 && d.length===12) d = "0"+d.slice(3); return d; }
+  function fmtTel(d){ return d.replace(/(\d{2})(?=\d)/g,"$1 ").trim(); }
+  function el(tag, props, kids){ var e = document.createElement(tag); if(props) for(var k in props){ if(k==="text") e.textContent = props[k]; else if(k==="class") e.className = props[k]; else e.setAttribute(k, props[k]); } (kids||[]).forEach(function(c){ if(c) e.appendChild(c); }); return e; }
+  function payeurLabel(p){
+    if(!p || !p.type) return "Non renseigné";
+    if(p.type==="etudiant") return "L'étudiant lui-même";
+    if(p.type==="famille") return (LIENS[p.lien]||"Famille")+" : "+(p.nom||"");
+    return (p.precision ? p.precision+" : " : "")+(p.nom||"");
+  }
+  function showBanner(kind, msg){ var b = $("banner"); b.className = "banner"+(kind?" "+kind:""); b.textContent = msg; b.hidden = !msg; }
+
+  /* ---------- versements (lignes dynamiques) ---------- */
+  function addRow(v){
+    v = v || {};
+    var row = el("div",{class:"vrow"});
+    function field(label, input){ var f = el("div",{class:"field"}); f.appendChild(el("label",{text:label})); f.appendChild(input); return f; }
+    var d = el("input",{type:"date",max:today(),"aria-label":"Date du virement"}); d.value = v.date||"";
+    var m = el("input",{type:"number",min:"0",step:"100",inputmode:"decimal",placeholder:"5000","aria-label":"Montant en MAD"}); if(v.montant) m.value = v.montant;
+    var r = el("input",{type:"text",placeholder:"N° de reçu (facultatif)","aria-label":"Référence"}); r.value = v.reference||"";
+    var rm = el("button",{type:"button",class:"btn ghost sm rm",text:"Retirer"});
+    rm.addEventListener("click",function(){ row.remove(); renumber(); totals(); });
+    var head = el("div",{class:"vhead"}); var ttl = el("span",{text:"Tranche"}); head.appendChild(ttl); head.appendChild(rm);
+    row._ttl = ttl; row._rm = rm;
+    var sel = el("select",{"aria-label":"Payeur de ce virement"});
+    [["","Même payeur que ci-dessus"],["etudiant","Moi-même"],["autre","Une autre personne"]].forEach(function(o){ var op = el("option",{value:o[0],text:o[1]}); sel.appendChild(op); });
+    sel.value = v.payeur||"";
+    var pn = el("input",{type:"text",placeholder:"Nom complet du payeur","aria-label":"Nom du payeur de ce virement"}); pn.value = v.payeurNom||"";
+    var pf = field("Nom du payeur", pn); pf.hidden = sel.value!=="autre";
+    sel.addEventListener("change",function(){ pf.hidden = sel.value!=="autre"; });
+    m.addEventListener("input", totals);
+    row.appendChild(head);
+    row.appendChild(field("Date du virement", d)); row.appendChild(field("Montant (MAD)", m)); row.appendChild(field("Référence / N° reçu", r));
+    var f2 = field("Payeur de cette tranche", sel); f2.classList.add("full"); row.appendChild(f2);
+    pf.classList.add("full"); row.appendChild(pf);
+    row._get = function(){ return {date:d.value, montant:parseFloat(m.value)||0, reference:r.value.trim(), payeur:sel.value, payeurNom:pn.value.trim(), _els:{d:d,m:m,pn:pn,sel:sel}}; };
+    $("vlist").appendChild(row); renumber();
+  }
+  function rowsData(){ return Array.prototype.map.call($("vlist").children,function(r){ return r._get(); }); }
+  function mode(){ var c = document.querySelector('input[name="mode"]:checked'); return c ? c.value : "tranches"; }
+  function renumber(){
+    var rows = $("vlist").children, uniq = mode()==="unique";
+    Array.prototype.forEach.call(rows,function(r,i){ r._ttl.textContent = uniq ? "Paiement unique" : "Tranche "+(i+1); r._rm.hidden = uniq; });
+    $("btn-add-v").parentNode.hidden = uniq;
+  }
+  function statut(sum){ return sum<=0 ? "Non payé" : sum>=FRAIS ? "Soldé" : "Partiel"; }
+  function totals(){
+    var sum = rowsData().reduce(function(a,v){ return a+v.montant; },0);
+    var t = $("totals"); t.textContent = ""; $("prog").hidden = false;
+    var f = $("bar-fill"); f.style.width = Math.min(sum/FRAIS*100,100)+"%"; f.className = sum>FRAIS ? "over" : sum>=FRAIS ? "full" : "";
+    [["Total déclaré", fmtMAD(sum)+" MAD"],["Reste à payer", fmtMAD(Math.max(FRAIS-sum,0))+" MAD"],["Statut", statut(sum)]].forEach(function(p){ var s = el("span",{text:p[0]+" : "}); s.appendChild(el("b",{text:p[1]})); t.appendChild(s); });
+  }
+  function setMode(m){
+    document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.checked = r.value===m; });
+    if(m==="unique"){
+      var rows = rowsData();
+      var keep = rows.length ? rows[0] : {date:"",montant:FRAIS,reference:"",payeur:"",payeurNom:""};
+      keep.montant = FRAIS;
+      $("vlist").textContent = ""; addRow(keep);
+    } else if(!$("vlist").children.length){ addRow(); }
+    renumber(); totals();
+  }
+  document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener("change", function(){ setMode(r.value); }); });
+
+  /* ---------- payeur ---------- */
+  function ptype(){ var c = document.querySelector('input[name="ptype"]:checked'); return c ? c.value : ""; }
+  function syncPayeur(){ var t = ptype(); $("sub-famille").hidden = t!=="famille"; $("sub-autre").hidden = t!=="autre"; }
+  document.querySelectorAll('input[name="ptype"]').forEach(function(r){ r.addEventListener("change", syncPayeur); });
+
+  /* ---------- lecture / écriture du formulaire ---------- */
+  function fillForm(d){
+    $("nom").value = d.nom||""; $("prenom").value = d.prenom||""; $("cin").value = d.cin||""; $("tel").value = d.tel||""; $("email").value = d.email||"";
+    var p = d.payeur||{};
+    document.querySelectorAll('input[name="ptype"]').forEach(function(r){ r.checked = r.value===p.type; });
+    $("lien").value = p.lien||""; $("pnom-f").value = p.type==="famille" ? (p.nom||"") : ""; $("pnom-a").value = p.type==="autre" ? (p.nom||"") : ""; $("pprec").value = p.precision||"";
+    $("vlist").textContent = "";
+    var m = d.modePaiement==="unique" ? "unique" : "tranches";
+    document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.checked = r.value===m; });
+    (d.versements||[]).forEach(addRow);
+    if(!$("vlist").children.length) addRow(m==="unique" ? {montant:FRAIS} : {});
+    syncPayeur(); renumber(); totals();
+  }
+  function clearErrors(){ document.querySelectorAll(".err").forEach(function(e){ e.textContent = ""; }); document.querySelectorAll(".invalid").forEach(function(e){ e.classList.remove("invalid"); }); $("form-err").hidden = true; }
+  function collect(){
+    clearErrors();
+    var bad = [];
+    function fail(id, eid, msg){ $(id).classList.add("invalid"); $(eid).textContent = msg; bad.push(id); }
+    var nom = $("nom").value.trim(), prenom = $("prenom").value.trim(), cin = $("cin").value.trim().toUpperCase().replace(/\s/g,""), tel = cleanTel($("tel").value), email = $("email").value.trim();
+    if(nom.length<2) fail("nom","e-nom","Saisissez votre nom.");
+    if(prenom.length<2) fail("prenom","e-prenom","Saisissez votre prénom.");
+    if(!/^[A-Z]{1,2}\d{4,10}$/.test(cin)) fail("cin","e-cin","Format attendu : une ou deux lettres suivies de chiffres, par exemple BA30461.");
+    if(!/^0[5-7]\d{8}$/.test(tel)) fail("tel","e-tel","Numéro marocain à 10 chiffres, par exemple 06 60 95 54 01.");
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail("email","e-email","Cette adresse email n'est pas valide.");
+    var t = ptype(), payeur = null;
+    if(!t){ $("e-payeur").textContent = "Choisissez qui effectue les virements."; bad.push("payeur-choices"); }
+    else if(t==="etudiant") payeur = {type:"etudiant"};
+    else if(t==="famille"){
+      var lien = $("lien").value, pn = $("pnom-f").value.trim();
+      if(!lien) fail("lien","e-lien","Choisissez le lien de parenté.");
+      if(pn.length<3) fail("pnom-f","e-pnom-f","Saisissez le nom complet du payeur.");
+      payeur = {type:"famille", lien:lien, nom:pn};
+    } else {
+      var pr = $("pprec").value.trim(), pn2 = $("pnom-a").value.trim();
+      if(pr.length<2) fail("pprec","e-pprec","Précisez votre lien avec cette personne.");
+      if(pn2.length<2) fail("pnom-a","e-pnom-a","Saisissez le nom du payeur.");
+      payeur = {type:"autre", precision:pr, nom:pn2};
+    }
+    var vers = [];
+    rowsData().forEach(function(v){
+      if(!v.date && !v.montant && !v.reference) return;
+      if(!v.date || v.date>today()){ v._els.d.classList.add("invalid"); bad.push("v"); }
+      if(!(v.montant>0)){ v._els.m.classList.add("invalid"); bad.push("v"); }
+      if(v.payeur==="autre" && v.payeurNom.length<3){ v._els.pn.classList.add("invalid"); bad.push("v"); }
+      vers.push({tranche:vers.length+1, date:v.date, montant:v.montant, reference:v.reference, payeur:v.payeur, payeurNom:v.payeur==="autre"?v.payeurNom:""});
+    });
+    var tot = vers.reduce(function(a,v){ return a+v.montant; },0);
+    if(mode()==="unique" && vers.length!==1){ bad.push("v"); var r0 = $("vlist").firstChild; if(r0) r0._get()._els.m.classList.add("invalid"); }
+    if(tot>FRAIS){ bad.push("v"); var ms = document.querySelectorAll("#vlist input[type=number]"); if(ms.length) ms[ms.length-1].classList.add("invalid"); }
+    if(bad.length){
+      var fe = $("form-err"); fe.textContent = tot>FRAIS ? "Le total des tranches dépasse les frais de formation de "+fmtMAD(FRAIS)+" MAD. Corrigez les montants." : mode()==="unique" && vers.length!==1 ? "Indiquez la date et le montant de votre paiement unique." : "Certaines informations sont à corriger. Les champs concernés sont entourés en rouge."; fe.hidden = false;
+      var first = bad[0]==="v" ? document.querySelector("#vlist .invalid") : $(bad[0]); if(first && first.scrollIntoView) first.scrollIntoView({block:"center"}); if(first && first.focus && bad[0]!=="payeur-choices") first.focus();
+      return null;
+    }
+    return {nom:nom.toUpperCase(), prenom:cap(prenom), cin:cin, tel:fmtTel(tel), email:email, promotion:PROMO, payeur:payeur, modePaiement:mode(), versements:vers, totalVerse:tot, reste:Math.max(FRAIS-tot,0), statut:statut(tot)};
+  }
+
+  /* ---------- fiche texte (secours + copie) ---------- */
+  function ficheTexte(d){
+    var l = ["FICHE ÉTUDIANT - Master en Formation Continue "+PROMO,
+      "Nom : "+d.nom, "Prénom : "+d.prenom, "CIN / CNE : "+d.cin, "Téléphone : "+d.tel, "Email : "+(d.email||"-"),
+      "Payeur des virements : "+payeurLabel(d.payeur)];
+    (d.versements||[]).forEach(function(v,i){ var p = v.payeur==="etudiant" ? "l'étudiant" : v.payeur==="autre" ? v.payeurNom : "payeur principal"; l.push((d.modePaiement==="unique"?"Paiement unique":"Tranche "+(i+1))+" : "+fmtDate(v.date)+", "+fmtMAD(v.montant)+" MAD, payé par "+p+(v.reference?", réf. "+v.reference:"")); });
+    l.push("Total déclaré : "+fmtMAD(d.totalVerse||0)+" MAD sur "+fmtMAD(FRAIS)+" MAD, reste "+fmtMAD(d.reste==null?FRAIS:d.reste)+" MAD ("+(d.statut||"Non payé")+")");
+    return l.join("\n");
+  }
+  function copyText(text, fb){
+    function manual(){ fb.value = text; fb.hidden = false; fb.focus(); fb.select(); }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ fb.hidden = true; showBanner("ok","Copié. Vous pouvez le coller dans un message ou dans Excel."); }, manual); } else manual(); }catch(e){ manual(); }
+  }
+
+  /* ---------- récapitulatif ---------- */
+  function showRecap(d){
+    var dl = $("recap-list"); dl.textContent = "";
+    function row(k,v,mono){ dl.appendChild(el("dt",{text:k})); dl.appendChild(el("dd",{text:v,class:mono?"mono":""})); }
+    row("Nom", d.nom+" "+d.prenom); row("CIN / CNE", d.cin, true); row("Téléphone", d.tel); row("Email", d.email||"Non renseigné");
+    row("Payeur des virements", payeurLabel(d.payeur));
+    (d.versements||[]).forEach(function(v,i){ row(d.modePaiement==="unique"?"Paiement unique":"Tranche "+(i+1), fmtDate(v.date)+" · "+fmtMAD(v.montant)+" MAD"+(v.payeur==="etudiant"?" · par l'étudiant":v.payeur==="autre"?" · par "+v.payeurNom:"")+(v.reference?" · "+v.reference:"")+(v.confirme?" · confirmé":"")); });
+    row("Total déclaré", fmtMAD(d.totalVerse||0)+" MAD sur "+fmtMAD(FRAIS)+" MAD");
+    row("Reste à payer", fmtMAD(d.reste==null?FRAIS:d.reste)+" MAD · "+(d.statut||"Non payé"));
+    $("recap").hidden = false; $("form").hidden = true;
+  }
+  function showForm(){ $("recap").hidden = true; $("form").hidden = false; }
+  $("btn-edit").addEventListener("click", function(){ fillForm(saved||{}); showForm(); });
+  $("btn-copy-recap").addEventListener("click", function(){ if(saved) copyText(ficheTexte(saved), $("fb-recap")); });
+  $("btn-copy-form").addEventListener("click", function(){ var d = collect(); if(d) copyText(ficheTexte(d), $("fb-form")); });
+  $("btn-add-v").addEventListener("click", function(){ addRow(); var r = $("vlist").lastChild; if(r){ r.querySelector("input").focus(); } });
+  $("cin").addEventListener("input", function(){ this.value = this.value.toUpperCase(); });
+
+  /* ---------- enregistrement ---------- */
+  /* ---------- liaison avec Google Sheets ---------- */
+  var API_URL = "COLLEZ_ICI_L_ADRESSE_DU_SCRIPT_GOOGLE";
+  var verifTel = "";
+  function configured(){ return API_URL.indexOf("https://script.google.com/")===0; }
+  function api(action, payload){
+    return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:action,code:$("code").value.trim()},payload))})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j.ok) throw new Error(j.error||"Erreur inconnue."); return j.fiche; });
+  }
+  function needCode(){ var c = $("code").value.trim(); if(!c){ $("code").classList.add("invalid"); $("e-code").textContent = "Saisissez le code d'accès donné par l'administration."; $("code").focus(); return false; } $("code").classList.remove("invalid"); $("e-code").textContent = ""; return true; }
+  function fail(msg){ var fe = $("form-err"); fe.textContent = msg; fe.hidden = false; }
+  $("form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = collect(); if(!d) return;
+    if(!needCode()) return;
+    if(!configured()){ fail("Le site n'est pas encore relié à Google Sheets. Prévenez l'administration."); return; }
+    var btn = $("btn-save"); btn.disabled = true; btn.textContent = "Enregistrement…";
+    api("save", Object.assign({}, d, {verifTel:verifTel})).then(function(f){
+      saved = f; verifTel = f.tel; showRecap(f); showBanner("ok","Fiche enregistrée. Vérifiez les informations ci-dessous.");
+      window.scrollTo({top:0});
+    }, function(e){ fail(e && e.message && e.message!=="Failed to fetch" ? e.message : "Connexion impossible. Vérifiez votre réseau et réessayez."); })
+    .then(function(){ btn.disabled = false; btn.textContent = "Enregistrer ma fiche"; });
+  });
+  $("btn-find").addEventListener("click", function(){
+    clearErrors();
+    if(!needCode()) return;
+    var cin = $("cin").value.trim().toUpperCase().replace(/\s/g,""), tel = cleanTel($("tel").value);
+    if(!/^[A-Z]{1,2}\d{4,10}$/.test(cin)){ $("cin").classList.add("invalid"); $("e-cin").textContent = "Saisissez votre CIN ou CNE."; $("cin").focus(); return; }
+    if(!/^0[5-7]\d{8}$/.test(tel)){ $("tel").classList.add("invalid"); $("e-tel").textContent = "Saisissez le téléphone utilisé lors de votre inscription."; $("tel").focus(); return; }
+    if(!configured()){ fail("Le site n'est pas encore relié à Google Sheets. Prévenez l'administration."); return; }
+    var b = $("btn-find"); b.disabled = true; b.textContent = "Recherche…";
+    api("get",{cin:cin, tel:tel}).then(function(f){
+      saved = f; verifTel = f.tel; fillForm(f); showRecap(f); showBanner("ok","Fiche retrouvée. Vérifiez vos informations ou modifiez-les.");
+      window.scrollTo({top:0});
+    }, function(e){ fail(e && e.message && e.message!=="Failed to fetch" ? e.message : "Connexion impossible. Vérifiez votre réseau et réessayez."); })
+    .then(function(){ b.disabled = false; b.textContent = "Déjà inscrit ? Retrouver ma fiche"; });
+  });
+
+  /* ---------- démarrage ---------- */
+  addRow(); totals();
+  showBanner(configured() ? "" : "warn", configured() ? "Saisissez le code d'accès, remplissez les trois parties, puis enregistrez. Les champs marqués * sont obligatoires." : "Site en cours de configuration : l'enregistrement n'est pas encore actif. Vous pouvez remplir le formulaire et utiliser « Copier ma fiche ».");
+})();
+</script>
+</body>
+</html>
