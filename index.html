@@ -109,10 +109,10 @@ input.invalid,select.invalid{border-color:var(--bad);background:var(--bad-bg)}
       <div class="field"><label for="code">Code d'accès <span class="req">*</span></label><input id="code" type="text" autocomplete="off" placeholder="Code donné par l'administration"><div class="err" id="e-code"></div></div>
       <h2><span class="n">1</span>Vos informations</h2>
       <div class="grid">
-        <div class="field"><label for="nom">Nom <span class="req">*</span></label><input id="nom" type="text" autocomplete="family-name" placeholder="CHAGRI"><div class="err" id="e-nom"></div></div>
-        <div class="field"><label for="prenom">Prénom <span class="req">*</span></label><input id="prenom" type="text" autocomplete="given-name" placeholder="Amine"><div class="err" id="e-prenom"></div></div>
-        <div class="field"><label for="cin">CIN ou CNE <span class="req">*</span></label><input id="cin" class="mono" type="text" autocomplete="off" placeholder="BA30461"><div class="err" id="e-cin"></div></div>
-        <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 60 95 54 01"><div class="err" id="e-tel"></div></div>
+        <div class="field"><label for="nom">Nom <span class="req">*</span></label><input id="nom" type="text" autocomplete="family-name" placeholder="Ex. ALAOUI"><div class="err" id="e-nom"></div></div>
+        <div class="field"><label for="prenom">Prénom <span class="req">*</span></label><input id="prenom" type="text" autocomplete="given-name" placeholder="Ex. Sara"><div class="err" id="e-prenom"></div></div>
+        <div class="field"><label for="cin">CIN ou CNE <span class="req">*</span></label><input id="cin" class="mono" type="text" autocomplete="off" placeholder="Ex. AB123456"><div class="err" id="e-cin"></div></div>
+        <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex. 06 12 34 56 78"><div class="err" id="e-tel"></div></div>
         <div class="field" style="grid-column:1/-1"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com"><div class="err" id="e-email"></div></div>
       </div>
 
@@ -272,8 +272,8 @@ input.invalid,select.invalid{border-color:var(--bad);background:var(--bad-bg)}
     var nom = $("nom").value.trim(), prenom = $("prenom").value.trim(), cin = $("cin").value.trim().toUpperCase().replace(/\s/g,""), tel = cleanTel($("tel").value), email = $("email").value.trim();
     if(nom.length<2) fail("nom","e-nom","Saisissez votre nom.");
     if(prenom.length<2) fail("prenom","e-prenom","Saisissez votre prénom.");
-    if(!/^[A-Z]{1,2}\d{4,10}$/.test(cin)) fail("cin","e-cin","Format attendu : une ou deux lettres suivies de chiffres, par exemple BA30461.");
-    if(!/^0[5-7]\d{8}$/.test(tel)) fail("tel","e-tel","Numéro marocain à 10 chiffres, par exemple 06 60 95 54 01.");
+    if(!/^[A-Z]{1,2}\d{4,10}$/.test(cin)) fail("cin","e-cin","Format attendu : une ou deux lettres suivies de chiffres, par exemple AB123456.");
+    if(!/^0[5-7]\d{8}$/.test(tel)) fail("tel","e-tel","Numéro marocain à 10 chiffres, par exemple 06 12 34 56 78.");
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail("email","e-email","Cette adresse email n'est pas valide.");
     var t = ptype(), payeur = null;
     if(!t){ $("e-payeur").textContent = "Choisissez qui effectue les virements."; bad.push("payeur-choices"); }
